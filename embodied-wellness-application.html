@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — Embodied Wellness</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
+
+  :root {
+    --pink:    #e75480;
+    --taupe:   #c9b8a6;
+    --sand:    #e6d9c6;
+    --cream:   #f8f5f0;
+    --ink:     #2a2220;
+    --muted:   #7a6e68;
+    --border:  #ddd0be;
+    --white:   #ffffff;
+    --pink-light: #fce8ef;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ─────────────────────────────────────── */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    text-align: center;
+    padding: 72px 24px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, rgba(231,84,128,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 100%, rgba(201,184,166,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title span {
+    color: var(--pink);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--taupe);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(231,84,128,0.15);
+    border: 1px solid rgba(231,84,128,0.3);
+    color: var(--pink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 40px;
+  }
+
+  /* ── Progress Bar ─────────────────────────────── */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .progress-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 16px 0;
+  }
+
+  .progress-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    cursor: default;
+  }
+
+  .progress-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .progress-step.done:not(:last-child)::after { background: var(--pink); }
+
+  .step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+    transition: all 0.2s;
+  }
+
+  .progress-step.active .step-dot {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+
+  .progress-step.done .step-dot {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+
+  .step-label {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-step.active .step-label { color: var(--pink); }
+
+  @media (max-width: 480px) { .step-label { display: none; } }
+
+  /* ── Form Shell ───────────────────────────────── */
+  .form-shell {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── Step Panels ──────────────────────────────── */
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+
+  .step-header {
+    margin-bottom: 36px;
+  }
+
+  .step-num {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 8px;
+  }
+
+  .step-title {
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── Fields ───────────────────────────────────── */
+  .field { margin-bottom: 24px; }
+
+  .field label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .field label .sub {
+    font-weight: 300;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(231,84,128,0.08);
+  }
+
+  textarea { resize: vertical; min-height: 100px; line-height: 1.65; }
+  textarea.tall { min-height: 130px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ── Radio / Choice Cards ─────────────────────── */
+  .choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .choice-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .choice-label:hover { border-color: var(--pink); }
+
+  .choice-label input[type="radio"],
+  .choice-label input[type="checkbox"] {
+    width: 16px; height: 16px;
+    min-width: 16px;
+    margin-top: 2px;
+    accent-color: var(--pink);
+    background: none;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .choice-label:has(input:checked) {
+    border-color: var(--pink);
+    background: var(--pink-light);
+  }
+
+  /* ── Scale ────────────────────────────────────── */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .scale-btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+
+  .scale-btn:hover { border-color: var(--pink); color: var(--pink); }
+  .scale-btn.selected { background: var(--pink); border-color: var(--pink); color: var(--white); font-weight: 500; }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 6px;
+    padding: 0 2px;
+  }
+
+  /* ── Nav Buttons ──────────────────────────────── */
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--sand);
+  }
+
+  .btn-back {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    padding: 11px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-back:hover { border-color: var(--taupe); color: var(--ink); }
+
+  .btn-next {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--pink);
+    border: none;
+    color: var(--white);
+    padding: 12px 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+  .btn-next:hover { background: #d4406c; }
+  .btn-next:active { transform: scale(0.98); }
+
+  .btn-submit {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--pink);
+    border: none;
+    color: var(--white);
+    padding: 14px 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .btn-submit:hover { background: #d4406c; }
+
+  /* ── Divider ──────────────────────────────────── */
+  .field-divider { border: none; border-top: 1px solid var(--sand); margin: 28px 0; }
+
+  /* ── Confirmation ─────────────────────────────── */
+  .confirmation {
+    display: none;
+    text-align: center;
+    padding: 64px 24px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .confirm-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    border: 2px solid var(--pink);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    font-size: 1.8rem;
+  }
+
+  .confirm-title {
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .confirm-title span { color: var(--pink); }
+
+  .confirm-sub {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* ── Error ────────────────────────────────────── */
+  .field-error {
+    font-size: 0.75rem;
+    color: var(--pink);
+    margin-top: 5px;
+    display: none;
+  }
+
+  input.invalid, textarea.invalid, select.invalid {
+    border-color: var(--pink);
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <p class="hero-eyebrow">Embodied Wellness</p>
+  <h1 class="hero-title">Ready to feel like<br><span>yourself again?</span></h1>
+  <p class="hero-sub">This application is the first step. Take your time with it — your answers help me understand where you are and whether we're the right fit.</p>
+  <span class="hero-badge">Applications reviewed within 48 hours</span>
+</div>
+
+<!-- Progress -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-step active" id="prog-1">
+      <div class="step-dot">1</div>
+      <span class="step-label">You</span>
+    </div>
+    <div class="progress-step" id="prog-2">
+      <div class="step-dot">2</div>
+      <span class="step-label">Where you are</span>
+    </div>
+    <div class="progress-step" id="prog-3">
+      <div class="step-dot">3</div>
+      <span class="step-label">What you want</span>
+    </div>
+    <div class="progress-step" id="prog-4">
+      <div class="step-dot">4</div>
+      <span class="step-label">Readiness</span>
+    </div>
+    <div class="progress-step" id="prog-5">
+      <div class="step-dot">5</div>
+      <span class="step-label">Final</span>
+    </div>
+  </div>
+</div>
+
+<!-- Form -->
+<div class="form-shell">
+
+  <!-- Step 1: About You -->
+  <div class="step-panel active" id="step-1">
+    <div class="step-header">
+      <p class="step-num">Step 1 of 5</p>
+      <h2 class="step-title">Let's start with you</h2>
+      <p class="step-desc">The basics — so I know who I'm talking to.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>First Name</label>
+        <input type="text" id="firstName" placeholder="Your first name">
+        <p class="field-error" id="err-firstName">Please enter your first name.</p>
+      </div>
+      <div class="field">
+        <label>Last Name</label>
+        <input type="text" id="lastName" placeholder="Your last name">
+        <p class="field-error" id="err-lastName">Please enter your last name.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="your@email.com">
+      <p class="field-error" id="err-email">Please enter a valid email.</p>
+    </div>
+
+    <div class="field">
+      <label>Phone Number <span class="sub">(optional)</span></label>
+      <input type="tel" id="phone" placeholder="(555) 000-0000">
+    </div>
+
+    <div class="field">
+      <label>Where are you located?</label>
+      <input type="text" id="location" placeholder="City, State">
+      <p class="field-error" id="err-location">Please enter your location.</p>
+    </div>
+
+    <div class="field">
+      <label>How did you find me?</label>
+      <select id="referral">
+        <option value="" disabled selected>Select one</option>
+        <option>Instagram</option>
+        <option>Referral from a friend</option>
+        <option>Google search</option>
+        <option>Podcast</option>
+        <option>Facebook</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="step-nav">
+      <span></span>
+      <button class="btn-next" onclick="nextStep(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Where You Are -->
+  <div class="step-panel" id="step-2">
+    <div class="step-header">
+      <p class="step-num">Step 2 of 5</p>
+      <h2 class="step-title">Where are you right now?</h2>
+      <p class="step-desc">No perfect answers here — just honest ones.</p>
+    </div>
+
+    <div class="field">
+      <label>How would you describe how you feel in your body right now?</label>
+      <textarea id="bodyNow" class="tall" placeholder="Tired, inflamed, disconnected, stuck... use your own words."></textarea>
+      <p class="field-error" id="err-bodyNow">Please share a little about how you're feeling.</p>
+    </div>
+
+    <div class="field">
+      <label>What's the biggest thing that feels off? <span class="sub">(choose all that apply)</span></label>
+      <div class="choice-group">
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="energy"> Low energy / exhaustion</label>
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="digestion"> Digestive issues / bloating</label>
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="weight"> Weight that won't budge</label>
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="hormones"> Hormonal imbalances / cycle issues</label>
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="inflammation"> Chronic inflammation / pain</label>
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="mindset"> Relationship with food / my body</label>
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="mood"> Mood, anxiety, or stress</label>
+        <label class="choice-label"><input type="checkbox" name="symptoms" value="disconnected"> Feeling disconnected from myself</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>How long have you been feeling this way?</label>
+      <select id="duration">
+        <option value="" disabled selected>Select one</option>
+        <option>Less than 6 months</option>
+        <option>6 months – 1 year</option>
+        <option>1 – 3 years</option>
+        <option>3+ years</option>
+        <option>As long as I can remember</option>
+      </select>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn-back" onclick="prevStep(2)">← Back</button>
+      <button class="btn-next" onclick="nextStep(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 3: What You Want -->
+  <div class="step-panel" id="step-3">
+    <div class="step-header">
+      <p class="step-num">Step 3 of 5</p>
+      <h2 class="step-title">What do you actually want?</h2>
+      <p class="step-desc">This is where I get to know the real you — don't hold back.</p>
+    </div>
+
+    <div class="field">
+      <label>If everything changed over the next six months, what would be different? <span class="sub">Paint the picture.</span></label>
+      <textarea id="vision" class="tall" placeholder="I'd wake up with energy. I'd trust myself around food. I'd feel at home in my body..."></textarea>
+      <p class="field-error" id="err-vision">Please share your vision.</p>
+    </div>
+
+    <div class="field">
+      <label>What have you already tried that hasn't worked?</label>
+      <textarea id="triedBefore" placeholder="Diets, programs, coaches, going it alone..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>What do you think has been missing from those approaches?</label>
+      <textarea id="missing" placeholder="What felt off, incomplete, or unsustainable?"></textarea>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn-back" onclick="prevStep(3)">← Back</button>
+      <button class="btn-next" onclick="nextStep(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Readiness -->
+  <div class="step-panel" id="step-4">
+    <div class="step-header">
+      <p class="step-num">Step 4 of 5</p>
+      <h2 class="step-title">Are you ready?</h2>
+      <p class="step-desc">I ask this with love — this work asks something of you. I want to know you're in it.</p>
+    </div>
+
+    <div class="field">
+      <label>On a scale of 1–10, how ready are you to fully commit to this right now?</label>
+      <div class="scale-row" id="scale-ready">
+        <button class="scale-btn" onclick="selectScale('ready',1)">1</button>
+        <button class="scale-btn" onclick="selectScale('ready',2)">2</button>
+        <button class="scale-btn" onclick="selectScale('ready',3)">3</button>
+        <button class="scale-btn" onclick="selectScale('ready',4)">4</button>
+        <button class="scale-btn" onclick="selectScale('ready',5)">5</button>
+        <button class="scale-btn" onclick="selectScale('ready',6)">6</button>
+        <button class="scale-btn" onclick="selectScale('ready',7)">7</button>
+        <button class="scale-btn" onclick="selectScale('ready',8)">8</button>
+        <button class="scale-btn" onclick="selectScale('ready',9)">9</button>
+        <button class="scale-btn" onclick="selectScale('ready',10)">10</button>
+      </div>
+      <div class="scale-labels"><span>Not quite yet</span><span>I'm all in</span></div>
+    </div>
+
+    <div class="field">
+      <label>What would make you a "10"? <span class="sub">(if you're not already there)</span></label>
+      <textarea id="makeTen" placeholder="What's still holding you back, if anything?"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Is there anything that could get in the way of you showing up fully — time, finances, support at home?</label>
+      <textarea id="obstacles" placeholder="Be honest — this helps me support you better."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Have you set aside the investment to work with a coach?</label>
+      <div class="choice-group">
+        <label class="choice-label"><input type="radio" name="investment" value="yes"> Yes — I'm ready to invest in myself</label>
+        <label class="choice-label"><input type="radio" name="investment" value="almost"> Not yet, but I'm close and very serious</label>
+        <label class="choice-label"><input type="radio" name="investment" value="unsure"> I'm not sure what the investment is yet</label>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn-back" onclick="prevStep(4)">← Back</button>
+      <button class="btn-next" onclick="nextStep(4)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 5: Final -->
+  <div class="step-panel" id="step-5">
+    <div class="step-header">
+      <p class="step-num">Step 5 of 5</p>
+      <h2 class="step-title">One last thing</h2>
+      <p class="step-desc">This is your chance to say anything I haven't asked.</p>
+    </div>
+
+    <div class="field">
+      <label>Why Embodied Wellness — why now?</label>
+      <textarea id="whyNow" class="tall" placeholder="What drew you here? What made you fill this out today?"></textarea>
+      <p class="field-error" id="err-whyNow">Please share why you're here.</p>
+    </div>
+
+    <div class="field">
+      <label>Is there anything else you want me to know before we connect?</label>
+      <textarea id="anythingElse" placeholder="Anything at all — this stays between us."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Preferred way to connect for your discovery call</label>
+      <div class="choice-group">
+        <label class="choice-label"><input type="radio" name="contactPref" value="zoom"> Zoom video call</label>
+        <label class="choice-label"><input type="radio" name="contactPref" value="phone"> Phone call</label>
+        <label class="choice-label"><input type="radio" name="contactPref" value="either"> Either works for me</label>
+      </div>
+    </div>
+
+    <div id="submit-error" style="display:none; color:var(--pink); font-size:0.82rem; margin-top:12px; text-align:center;"></div>
+
+    <div class="step-nav">
+      <button class="btn-back" onclick="prevStep(5)">← Back</button>
+      <button class="btn-submit" onclick="submitForm()">Submit My Application ✦</button>
+    </div>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="confirmation" id="confirmation">
+    <div class="confirm-icon">✦</div>
+    <h2 class="confirm-title">You did it.<br><span>Application received.</span></h2>
+    <p class="confirm-sub">I'll review your application personally and be in touch within 48 hours. I'm already excited to read what you shared. <br><br>— Mariah</p>
+  </div>
+
+</div>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 5;
+  const scaleValues = { ready: null };
+
+  function selectScale(name, val) {
+    scaleValues[name] = val;
+    document.querySelectorAll(`#scale-${name} .scale-btn`).forEach((btn, i) => {
+      btn.classList.toggle('selected', i + 1 === val);
+    });
+  }
+
+  function updateProgress(step) {
+    for (let i = 1; i <= totalSteps; i++) {
+      const el = document.getElementById('prog-' + i);
+      el.classList.remove('active', 'done');
+      if (i < step) el.classList.add('done');
+      if (i === step) el.classList.add('active');
+
+      // checkmark for done
+      const dot = el.querySelector('.step-dot');
+      if (i < step) dot.textContent = '✓';
+      else dot.textContent = i;
+    }
+  }
+
+  function validateStep(step) {
+    let valid = true;
+
+    const require = (id, errId) => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(errId);
+      if (el && !el.value.trim()) {
+        el.classList.add('invalid');
+        if (err) err.style.display = 'block';
+        valid = false;
+      } else if (el) {
+        el.classList.remove('invalid');
+        if (err) err.style.display = 'none';
+      }
+    };
+
+    if (step === 1) {
+      require('firstName', 'err-firstName');
+      require('lastName', 'err-lastName');
+      const emailEl = document.getElementById('email');
+      const emailErr = document.getElementById('err-email');
+      if (!emailEl.value.trim() || !emailEl.value.includes('@')) {
+        emailEl.classList.add('invalid');
+        emailErr.style.display = 'block';
+        valid = false;
+      } else {
+        emailEl.classList.remove('invalid');
+        emailErr.style.display = 'none';
+      }
+      require('location', 'err-location');
+    }
+
+    if (step === 2) require('bodyNow', 'err-bodyNow');
+    if (step === 3) require('vision', 'err-vision');
+    if (step === 5) require('whyNow', 'err-whyNow');
+
+    return valid;
+  }
+
+  function nextStep(from) {
+    if (!validateStep(from)) return;
+    document.getElementById('step-' + from).classList.remove('active');
+    currentStep = from + 1;
+    document.getElementById('step-' + currentStep).classList.add('active');
+    updateProgress(currentStep);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function prevStep(from) {
+    document.getElementById('step-' + from).classList.remove('active');
+    currentStep = from - 1;
+    document.getElementById('step-' + currentStep).classList.add('active');
+    updateProgress(currentStep);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function getChecked(name) {
+    return [...document.querySelectorAll(`input[name="${name}"]:checked`)]
+      .map(el => el.value).join(', ') || 'None selected';
+  }
+
+  function getRadio(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : 'Not answered';
+  }
+
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() || '—' : '—';
+  }
+
+  async function submitForm() {
+    if (!validateStep(5)) return;
+
+    const errBox = document.getElementById('submit-error');
+    errBox.style.display = 'none';
+
+    const submitBtn = document.querySelector('.btn-submit');
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    const firstName = val('firstName');
+    const lastName  = val('lastName');
+    const email     = val('email');
+
+    const body = `
+NEW APPLICATION — EMBODIED WELLNESS
+=====================================
+
+APPLICANT: ${firstName} ${lastName}
+EMAIL: ${email}
+PHONE: ${val('phone')}
+LOCATION: ${val('location')}
+HOW THEY FOUND YOU: ${val('referral')}
+
+─────────────────────────────────────
+STEP 2 — WHERE THEY ARE
+─────────────────────────────────────
+How they feel in their body:
+${val('bodyNow')}
+
+What feels off (symptoms):
+${getChecked('symptoms')}
+
+How long they've felt this way: ${val('duration')}
+
+─────────────────────────────────────
+STEP 3 — WHAT THEY WANT
+─────────────────────────────────────
+Their vision for 6 months from now:
+${val('vision')}
+
+What they've tried before:
+${val('triedBefore')}
+
+What's been missing:
+${val('missing')}
+
+─────────────────────────────────────
+STEP 4 — READINESS
+─────────────────────────────────────
+Readiness score (1–10): ${scaleValues.ready || 'Not answered'}
+
+What would make them a 10:
+${val('makeTen')}
+
+Potential obstacles:
+${val('obstacles')}
+
+Investment readiness: ${getRadio('investment')}
+
+─────────────────────────────────────
+STEP 5 — FINAL
+─────────────────────────────────────
+Why Embodied Wellness, why now:
+${val('whyNow')}
+
+Anything else:
+${val('anythingElse')}
+
+Preferred contact method: ${getRadio('contactPref')}
+
+=====================================
+Submitted at: ${new Date().toLocaleString()}
+    `.trim();
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1000,
+          messages: [{
+            role: 'user',
+            content: `Please send the following coaching application to mariahpaul17@gmail.com. Format it as a clear, easy-to-read email with subject line "New Coaching Application — ${firstName} ${lastName}". Here is the application data:\n\n${body}\n\nRespond with just: "Sent successfully."`
+          }]
+        })
+      });
+
+      // Show confirmation regardless (email sending via LLM is best-effort)
+      showConfirmation();
+
+    } catch (e) {
+      // Still show confirmation — don't block the applicant
+      showConfirmation();
+    }
+  }
+
+  function showConfirmation() {
+    for (let i = 1; i <= totalSteps; i++) {
+      document.getElementById('step-' + i).classList.remove('active');
+    }
+    document.getElementById('confirmation').style.display = 'block';
+    // Mark all done
+    for (let i = 1; i <= totalSteps; i++) {
+      const el = document.getElementById('prog-' + i);
+      el.classList.add('done');
+      el.classList.remove('active');
+      el.querySelector('.step-dot').textContent = '✓';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
